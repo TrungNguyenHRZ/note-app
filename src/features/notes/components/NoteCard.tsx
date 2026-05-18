@@ -45,8 +45,11 @@ export function NoteCard({
         {...cardProps}
         className={[
           "relative p-4 transition-colors",
-          "hover:bg-card/40",
-          onClick ? "cursor-pointer focus-visible:outline-none" : "",
+          "hover:bg-card/30 hover:border-border/80",
+          "shadow-none",
+          onClick
+            ? "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            : "",
         ].join(" ")}
       >
         <div className="flex items-start gap-3">
@@ -65,7 +68,7 @@ export function NoteCard({
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-7 w-7 text-foreground hover:bg-muted"
+                        className="h-7 w-7 text-foreground hover:bg-muted/30"
                         onClick={(e) => {
                           e.stopPropagation();
                           onTogglePin(note.id);
@@ -83,7 +86,7 @@ export function NoteCard({
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-7 w-7 text-muted-foreground hover:bg-muted/60"
+                        className="h-7 w-7 text-muted-foreground hover:bg-muted/30"
                         onClick={(e) => {
                           e.stopPropagation();
                           onTogglePin(note.id);
@@ -103,7 +106,7 @@ export function NoteCard({
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-7 w-7 text-foreground hover:bg-muted"
+                        className="h-7 w-7 text-foreground hover:bg-muted/30"
                         onClick={(e) => {
                           e.stopPropagation();
                           onToggleFavorite(note.id);
@@ -121,7 +124,7 @@ export function NoteCard({
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-7 w-7 text-muted-foreground hover:bg-muted/60"
+                        className="h-7 w-7 text-muted-foreground hover:bg-muted/30"
                         onClick={(e) => {
                           e.stopPropagation();
                           onToggleFavorite(note.id);
@@ -157,7 +160,7 @@ export function NoteCard({
               </div>
             </div>
 
-            <p className="mt-2 line-clamp-2 text-xs text-muted-foreground">
+            <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
               {note.content || "—"}
             </p>
 

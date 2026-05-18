@@ -38,10 +38,12 @@ function NavLinks({
             to={item.to}
             className={[
               "group flex items-center gap-2 rounded-xl border px-3 py-2 text-sm transition-colors",
-              "bg-card/50 hover:bg-card",
+              "bg-card/20 hover:bg-card/30",
+              "hover:border-border/90",
               active
-                ? "border-border bg-muted/40 text-foreground"
+                ? "border-border bg-card/40 text-foreground"
                 : "border-transparent text-muted-foreground",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
               compact ? "justify-center px-2" : "",
             ].join(" ")}
           >
@@ -64,80 +66,76 @@ export function AppLayout() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="mx-auto w-full max-w-[1400px]">
-        <TooltipProvider>
-          {/* Mobile sheet */}
-          <div className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-            <header className="flex h-14 items-center justify-between gap-3 px-4">
-              <div className="flex items-center gap-3">
-                <Sheet>
-                  <SheetTrigger asChild>
-                    <Button variant="outline" size="icon" className="lg:hidden">
-                      <span className="text-base">☰</span>
-                    </Button>
-                  </SheetTrigger>
-                  <SheetContent side="left" className="p-3">
-                    <div className="mb-4">
-                      <div className="text-sm font-semibold">NoteKit</div>
-                      <div className="text-xs text-muted-foreground">
-                        Local-first MVP
-                      </div>
+      <TooltipProvider>
+        {/* Mobile sheet */}
+        <div className="sticky top-0 z-40 border-b border-border/60 bg-background/70 backdrop-blur supports-[backdrop-filter]:bg-background/55">
+          <header className="flex h-14 items-center justify-between gap-3 px-2 sm:px-6">
+            <div className="flex items-center gap-3">
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button variant="outline" size="icon" className="lg:hidden">
+                    <span className="text-base">☰</span>
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="p-3">
+                  <div className="mb-4">
+                    <div className="text-sm font-semibold">NoteKit</div>
+                    <div className="text-xs text-muted-foreground">
+                      Local-first MVP
                     </div>
-                    <NavLinks compact={false} activePath={activePath} />
-                  </SheetContent>
-                </Sheet>
-
-                <div className="hidden sm:block">
-                  <div className="text-sm font-semibold">NoteKit</div>
-                  <div className="text-xs text-muted-foreground">
-                    Notes & folders
                   </div>
+                  <NavLinks compact={false} activePath={activePath} />
+                </SheetContent>
+              </Sheet>
+
+              <div className="hidden sm:block">
+                <div className="text-sm font-semibold">NoteKit</div>
+                <div className="text-xs text-muted-foreground">
+                  Notes & folders
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={theme.toggleTheme}
+                aria-label="Toggle dark mode"
+              >
+                <span aria-hidden>{theme.theme === "dark" ? "🌙" : "☀️"}</span>
+              </Button>
+            </div>
+          </header>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr]">
+          {/* Desktop sidebar */}
+          <aside className="hidden lg:block border-r border-border/60 bg-card/20">
+            <div className="flex h-[calc(100vh-3.5rem)] flex-col gap-3 px-4 py-4">
+              <div className="pb-2">
+                <div className="text-sm font-semibold">NoteKit</div>
+                <div className="text-xs text-muted-foreground">
+                  Minimal foundation
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="outline"
-                  size="icon"
-                  onClick={theme.toggleTheme}
-                  aria-label="Toggle dark mode"
-                >
-                  <span aria-hidden>
-                    {theme.theme === "dark" ? "🌙" : "☀️"}
-                  </span>
-                </Button>
+              <NavLinks compact={false} activePath={activePath} />
+
+              <div className="mt-auto pt-4 text-xs text-muted-foreground">
+                Tip: use dark mode toggle in header.
               </div>
-            </header>
-          </div>
+            </div>
+          </aside>
 
-          <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr]">
-            {/* Desktop sidebar */}
-            <aside className="hidden lg:block border-r bg-card/20">
-              <div className="flex h-[calc(100vh-3.5rem)] flex-col gap-4 px-4 py-4">
-                <div className="pb-2">
-                  <div className="text-sm font-semibold">NoteKit</div>
-                  <div className="text-xs text-muted-foreground">
-                    Minimal foundation
-                  </div>
-                </div>
-
-                <NavLinks compact={false} activePath={activePath} />
-
-                <div className="mt-auto pt-4 text-xs text-muted-foreground">
-                  Tip: use dark mode toggle in header.
-                </div>
-              </div>
-            </aside>
-
-            {/* Content */}
-            <main className="px-4 py-6 lg:px-6">
-              <div className="rounded-2xl border bg-card/20 p-5">
-                <Outlet />
-              </div>
-            </main>
-          </div>
-        </TooltipProvider>
-      </div>
+          {/* Content */}
+          <main className="flex min-w-0 flex-1 py-6 px-2 sm:px-6">
+            <div className="w-full min-w-0">
+              <Outlet />
+            </div>
+          </main>
+        </div>
+      </TooltipProvider>
     </div>
   );
 }
