@@ -14,7 +14,7 @@ export function DialogContent({
 }: DialogPrimitive.DialogContentProps) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 bg-black/40 backdrop-blur-sm" />
+      <DialogPrimitive.Overlay className="fixed inset-0 bg-foreground/10 backdrop-blur-sm" />
       <DialogPrimitive.Content
         className={cn(
           "fixed left-[50%] top-[50%] z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl border border-border bg-background p-6 shadow-lg",
@@ -24,7 +24,7 @@ export function DialogContent({
       >
         {props.children}
         <DialogPrimitive.Close
-          className="absolute right-3 top-3 rounded-xl p-1 text-muted-foreground hover:bg-muted/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="absolute right-3 top-3 rounded-xl p-1 text-muted-foreground hover:bg-muted/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           aria-label="Close dialog"
         >
           <X className="h-4 w-4" />

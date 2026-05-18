@@ -17,7 +17,7 @@ export const SheetContent = ({
   side?: "left" | "right";
 }) => (
   <DialogPrimitive.Portal>
-    <DialogPrimitive.Overlay className="fixed inset-0 bg-black/30 backdrop-blur-sm" />
+    <DialogPrimitive.Overlay className="fixed inset-0 z-40 bg-foreground/10 backdrop-blur-sm" />
     <DialogPrimitive.Content
       className={cn(
         "fixed z-50 h-full w-[280px] rounded-xl border border-border bg-background p-4 shadow-lg",
@@ -29,7 +29,7 @@ export const SheetContent = ({
       <div className="flex items-center justify-between">
         <div />
         <DialogPrimitive.Close
-          className="rounded-xl p-1 text-muted-foreground hover:bg-muted/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="rounded-xl p-1 text-muted-foreground hover:bg-muted/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           aria-label="Close sheet"
         >
           <X className="h-4 w-4" />

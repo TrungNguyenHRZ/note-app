@@ -97,7 +97,7 @@ export function NoteEditorDialog({
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="Write your note..."
-              className="min-h-[240px] w-full resize-none rounded-xl border border-border bg-background px-3 py-2 text-sm leading-relaxed outline-none ring-offset-background placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              className="min-h-[240px] w-full resize-none rounded-xl border border-border bg-background px-3 py-2 text-sm leading-relaxed outline-none ring-offset-background placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             />
           </div>
 

@@ -59,15 +59,15 @@ export function NotesPage() {
   }, [normalizedQuery, notes, pinnedOnly]);
 
   return (
-    <section className="space-y-4">
+    <section className="space-y-4 lg:space-y-5">
       <header>
-        <h1 className="text-xl font-semibold">Notes</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <h1 className="text-lg font-semibold sm:text-xl">Notes</h1>
+        <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
           Local-first notes foundation.
         </p>
       </header>
 
-      <div className="rounded-xl border bg-card/30 p-4">
+      <div className="rounded-xl border border-border/60 bg-card/25 p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex-1">
             <div className="text-sm font-medium">Search notes</div>
@@ -105,7 +105,7 @@ export function NotesPage() {
         </div>
       </div>
 
-      <div className="rounded-xl border bg-card/30 p-4">
+      <div className="rounded-xl border border-border/60 bg-card/25 p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <div>
             <div className="text-sm font-medium">
@@ -119,7 +119,9 @@ export function NotesPage() {
         </div>
 
         <div className="mt-4">
-          {notes.length === 0 || visibleNotes.length === 0 ? (
+          {notes.length === 0 ? (
+            <NotesEmptyState />
+          ) : visibleNotes.length === 0 ? (
             <NotesEmptyState />
           ) : (
             <NotesList
